@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bioe_denoise"
+version = "0.1.0"
+description = "ECG & PPG denoising: classical DSP vs deep learning"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "matplotlib>=3.7",
+    "pandas>=2.0",
+    "h5py>=3.10",
+    "tqdm>=4.66",
+    "pyyaml>=6.0",
+    "wfdb>=4.1",
+    "neurokit2>=0.2.7",
+    "heartpy>=1.2",
+    "PyWavelets>=1.5",
+    "EMD-signal>=1.5",
+    "scikit-learn>=1.3",
+    "torch>=2.2",
+    "ptflops>=0.7.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "pytest-cov>=4.1"]
+
+[project.scripts]
+bioe-denoise = "bioe_denoise.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

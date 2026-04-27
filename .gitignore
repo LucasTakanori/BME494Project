@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+.coverage
+
+# Raw downloaded datasets and trained weights — not in VCS
+data/raw/
+data/processed/
+results/
+notebooks/
+report/
+presentation/
