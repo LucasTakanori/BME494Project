@@ -1,0 +1,27 @@
+name: ecg_unet
+dataset:
+  modality: ecg
+  raw_root: data/raw
+  window_samples: 1024
+  snr_db_range: [-6.0, 24.0]
+  noise_kinds: [bw, ma, em]
+  samples_per_epoch: 4096
+  val_samples: 512
+model:
+  name: unet1d
+  kwargs:
+    base_channels: 32
+    depth: 4
+    kernel: 9
+optim:
+  name: adamw
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+loss: composite
+training:
+  batch_size: 64
+  epochs: 40
+  patience: 6
+  device: auto
+  seed: 0
+  num_workers: 2

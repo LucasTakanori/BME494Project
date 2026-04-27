@@ -1,0 +1,27 @@
+name: ppg_unet
+dataset:
+  modality: ppg
+  # Caller must inject `train_clean` / `val_clean` (lists of np.ndarray) before
+  # passing the dict to `train_from_config`. The CLI does this from BIDMC.
+  window_samples: 2048
+  snr_db_range: [-6.0, 12.0]
+  samples_per_epoch: 4096
+  val_samples: 512
+model:
+  name: unet1d
+  kwargs:
+    base_channels: 32
+    depth: 4
+    kernel: 9
+optim:
+  name: adamw
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+loss: composite
+training:
+  batch_size: 32
+  epochs: 40
+  patience: 6
+  device: auto
+  seed: 0
+  num_workers: 2

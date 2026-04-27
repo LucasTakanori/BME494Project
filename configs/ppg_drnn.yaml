@@ -1,0 +1,25 @@
+name: ppg_drnn
+dataset:
+  modality: ppg
+  window_samples: 2048
+  snr_db_range: [-6.0, 12.0]
+  samples_per_epoch: 4096
+  val_samples: 512
+model:
+  name: drnn
+  kwargs:
+    hidden: 64
+    num_layers: 2
+    dropout: 0.0
+optim:
+  name: adam
+  lr: 1.0e-3
+  weight_decay: 0.0
+loss: mse
+training:
+  batch_size: 32
+  epochs: 30
+  patience: 5
+  device: auto
+  seed: 0
+  num_workers: 2

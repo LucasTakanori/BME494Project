@@ -1,0 +1,26 @@
+name: ecg_deepfilter
+dataset:
+  modality: ecg
+  raw_root: data/raw
+  window_samples: 1024
+  snr_db_range: [-6.0, 24.0]
+  noise_kinds: [bw, ma, em]
+  samples_per_epoch: 4096
+  val_samples: 512
+model:
+  name: deepfilter
+  kwargs:
+    base_channels: 64
+    n_blocks: 5
+optim:
+  name: adam
+  lr: 5.0e-4
+  weight_decay: 0.0
+loss: composite
+training:
+  batch_size: 32
+  epochs: 40
+  patience: 6
+  device: auto
+  seed: 0
+  num_workers: 2

@@ -1,0 +1,26 @@
+name: ecg_fcndae
+dataset:
+  modality: ecg
+  raw_root: data/raw
+  window_samples: 1024
+  snr_db_range: [-6.0, 24.0]
+  noise_kinds: [bw, ma, em]
+  samples_per_epoch: 4096
+  val_samples: 512
+model:
+  name: fcn_dae
+  kwargs:
+    channels: [40, 20, 20, 20, 40]
+    kernel: 16
+optim:
+  name: adam
+  lr: 1.0e-3
+  weight_decay: 0.0
+loss: mse
+training:
+  batch_size: 64
+  epochs: 30
+  patience: 5
+  device: auto
+  seed: 0
+  num_workers: 2
